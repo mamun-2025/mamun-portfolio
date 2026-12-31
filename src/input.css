@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* =================================
+   Portfolio Global Styles
+================================= */
+
+@theme {
+    --font-sans: "DM Sans", sans-serif;
+    --font-display: "Space Grotesk", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: #080d18;
+    color: #e5e7eb;
+}
+
+/* =================================
+   Scrollbar
+================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080d18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* =================================
+   Selection
+================================= */
+
+::selection {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* =================================
+   Images
+================================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* =================================
+   Links
+================================= */
+
+a {
+    text-decoration: none;
+}
+
+/* =================================
+   Section Scroll Offset
+================================= */
+
+section {
+    scroll-margin-top: 90px;
+}
+

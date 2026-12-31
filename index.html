@@ -1,0 +1,1816 @@
+
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Mamun Bepari — Junior Backend Developer specializing in Python, Django, Django REST Framework and PostgreSQL.">
+
+  <meta name="theme-color" content="#0b1120">
+
+  <title>Mamun Bepari | Junior Backend Developer</title>
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="assets/css/output.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+    }
+
+    h1, h2, h3, h4, .brand {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .grid-glow {
+      background-image:
+        linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #60a5fa, #5eead4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .profile-photo {
+      object-position: center 25%;
+    }
+
+    .project-shot {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform .35s ease;
+    }
+
+    .project-shot-wrap:hover .project-shot {
+      transform: scale(1.02);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="bg-[#0b1120] text-slate-200 antialiased selection:bg-cyan-300 selection:text-slate-950">
+
+ 
+  <!-- ========================================= -->
+  <!-- NAVIGATION -->
+  <!-- ========================================= -->
+
+  <header class="sticky top-0 z-50 border-b border-cyan-300/10 bg-[#080d18]/90 shadow-lg shadow-black/10 backdrop-blur-xl">
+
+    <nav class="relative mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
+
+      <!-- BRAND / LOGO -->
+      <a
+        href="#home"
+        id="homeBrandLink"
+        class="group flex shrink-0 items-center gap-3"
+        aria-label="Mamun Bepari - Go to homepage">
+
+        <!-- MB Logo -->
+        <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 transition duration-300 group-hover:scale-105 group-hover:border-cyan-300/50 group-hover:bg-cyan-300/15">
+
+          <svg
+            viewBox="0 0 48 48"
+            class="h-8 w-8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+
+            <path
+              d="M8 15L2 24L8 33"
+              stroke="#22D3EE"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+            <path
+              d="M40 15L46 24L40 33"
+              stroke="#22D3EE"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+            <path
+              d="M13 34V14L24 25L35 14V34"
+              stroke="#67E8F9"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+          </svg>
+
+        </div>
+
+        <!-- Brand Name -->
+        <div>
+          <span class="block text-xl font-bold tracking-tight text-white">
+            Mamun<span class="text-cyan-400">.</span>
+          </span>
+
+          <span class="mt-0.5 block text-[10px] font-medium tracking-[.12em] text-slate-500">
+            BACKEND DEVELOPER
+          </span>
+        </div>
+
+      </a>
+
+
+
+      <!-- MOBILE MENU BUTTON -->
+      <button
+        id="menuButton"
+        type="button"
+        class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/40 hover:text-cyan-300 md:hidden"
+        aria-label="Toggle navigation"
+        aria-controls="navLinks"
+        aria-expanded="false">
+
+        <svg
+          id="menuIcon"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true">
+
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 6h16M4 12h16M4 18h16"/>
+
+        </svg>
+
+        <span>Menu</span>
+
+      </button>
+
+
+      <!-- NAVIGATION LINKS -->
+      <div
+        id="navLinks"
+        class="absolute left-0 right-0 top-full hidden flex-col gap-2 border-b border-white/10 bg-[#080d18] p-5 shadow-2xl shadow-black/30 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+
+        <a
+          href="#about"
+          class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition duration-200 hover:bg-white/5 hover:text-cyan-300 md:px-0 md:py-2">
+
+          About
+
+        </a>
+
+        <a
+          href="#skills"
+          class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition duration-200 hover:bg-white/5 hover:text-cyan-300 md:px-0 md:py-2">
+
+          Skills
+
+        </a>
+
+        <a
+          href="#project"
+          class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition duration-200 hover:bg-white/5 hover:text-cyan-300 md:px-0 md:py-2">
+
+          Project
+
+        </a>
+
+        <a
+          href="#learning"
+          class="nav-link rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition duration-200 hover:bg-white/5 hover:text-cyan-300 md:px-0 md:py-2">
+
+          Learning
+
+        </a>
+
+
+        <!-- CONTACT BUTTON -->
+        <a
+          href="#contact"
+          class="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-bold text-slate-950 transition duration-300 hover:-translate-y-0.5 hover:bg-cyan-200 hover:shadow-lg hover:shadow-cyan-300/20 md:mt-0">
+
+          <span>Contact Me</span>
+          <span aria-hidden="true">↗</span>
+
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+
+  <main>
+
+    <!-- ========================================= -->
+    <!-- HERO SECTION -->
+    <!-- ========================================= -->
+
+    <section id="home" class="grid-glow relative overflow-hidden">
+
+      <div class="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
+
+      <div class="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-20 md:grid-cols-[1.15fr_.85fr] md:py-28">
+
+        <!-- Hero Content -->
+
+        <div class="reveal">
+
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-4 py-2 text-sm font-semibold tracking-wide text-emerald-300">
+
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+
+            JUNIOR BACKEND DEVELOPER
+
+          </div>
+
+          <p class="mb-3 text-base font-medium uppercase tracking-[.22em] text-slate-400">
+            Hello, I'm
+          </p>
+
+          <h1 class="text-5xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+
+            Mamun<br>
+
+            <span class="gradient-text">Bepari.</span>
+
+          </h1>
+
+          <p class="mt-7 max-w-xl text-lg leading-8 text-slate-300">
+
+            I build backend applications and REST APIs with
+
+            <strong class="text-white">
+              Python, Django and PostgreSQL
+            </strong>.
+
+            Currently developing ShopSphere, an e-commerce backend portfolio project.
+
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+
+            
+          <button
+            id="heroExploreShopSphere"
+            type="button"
+            class="group rounded-full bg-cyan-300 px-6 py-3 text-base font-bold text-slate-950 transition duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-lg hover:shadow-cyan-300/20">
+
+            Explore ShopSphere
+
+            <span class="ml-1 inline-block transition-transform duration-300 group-hover:translate-x-1">
+              ↗
+            </span>
+
+          </button>
+
+
+            <a
+              href="https://github.com/mamun-2025"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full border border-white/15 px-6 py-3 text-base font-semibold text-white transition hover:border-cyan-300/60 hover:text-cyan-300">
+
+              GitHub Profile
+
+            </a>
+
+          </div>
+
+          <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-base text-slate-400">
+
+            <span>⌘ Python & Django</span>
+
+            <span>⌘ REST API Development</span>
+
+            <span>⌘ PostgreSQL</span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Profile Photo -->
+
+        <div class="reveal flex justify-center md:justify-end">
+
+          <div class="relative w-full max-w-[390px]">
+
+            <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-cyan-400/25 via-blue-500/10 to-teal-300/20 blur-xl"></div>
+
+            <div class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-slate-900 p-2 shadow-2xl shadow-cyan-950/30">
+
+              <img
+                src="assets/images/profile_image.jpeg"
+                alt="Mamun Bepari - Junior Backend Developer"
+                class="profile-photo aspect-[4/5] w-full rounded-[1.5rem] object-cover"
+                fetchpriority="high">
+
+              <div class="absolute bottom-5 left-5 right-5 rounded-xl border border-white/15 bg-[#0b1120]/85 p-4 backdrop-blur-md">
+
+                <p class="text-lg font-bold text-white">
+                  Mamun Bepari
+                </p>
+
+                <p class="mt-1 text-sm text-cyan-200">
+                  Junior Backend Developer
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- ABOUT SECTION -->
+    <!-- ========================================= -->
+
+    <section id="about" class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+
+      <!-- Section Heading -->
+
+      <div class="reveal mx-auto max-w-3xl text-center">
+
+        <p class="mb-4 text-sm font-bold uppercase tracking-[.25em] text-cyan-300">
+          01 / About Me
+        </p>
+
+        <h2 class="text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+          Behind the code,
+          <span class="gradient-text">there's a story.</span>
+        </h2>
+
+        <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">
+          Get to know my background, my passion for backend development
+          and the mindset behind my learning journey.
+        </p>
+
+      </div>
+
+
+      <!-- Introduction Card -->
+
+      <div class="reveal mx-auto mt-12 max-w-4xl">
+
+        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-7 shadow-xl shadow-black/10 sm:p-10">
+
+          <div class="mb-6 flex items-center justify-center gap-3">
+
+            <span class="h-px w-10 bg-cyan-300/50"></span>
+
+            <p class="text-sm font-bold uppercase tracking-[.2em] text-cyan-300">
+              My Introduction
+            </p>
+
+            <span class="h-px w-10 bg-cyan-300/50"></span>
+
+          </div>
+
+          <div class="space-y-5 text-center text-base leading-8 text-slate-300 sm:text-lg">
+
+            <p>
+              Hello! I'm an aspiring
+              <strong class="text-white">Junior Backend Developer</strong>
+              focused on Python and Django.
+            </p>
+
+            <p>
+              I enjoy understanding how applications work behind the scenes,
+              from data modelling and authentication to business logic and API design.
+            </p>
+
+            <p>
+              My main hands-on project is
+              <strong class="text-cyan-300">ShopSphere</strong>,
+              a Django-based e-commerce application where I apply my backend
+              development knowledge through practical implementation.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Learning Mindset -->
+
+      <div class="reveal mx-auto mt-10 max-w-4xl">
+
+        <div class="rounded-2xl border border-white/10 bg-slate-900/40 p-7 sm:p-9">
+
+          <div class="text-center">
+
+            <p class="text-sm font-bold uppercase tracking-[.2em] text-cyan-300">
+              My Development Mindset
+            </p>
+
+            <h3 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+              Learn. Build. Improve.
+            </h3>
+
+            <p class="mx-auto mt-3 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
+              I believe in learning through practical implementation,
+              experimentation and continuous improvement.
+            </p>
+
+          </div>
+
+
+          <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+
+            <div class="rounded-xl border border-white/10 bg-slate-900 p-4 text-center">
+              <p class="text-2xl">📚</p>
+              <p class="mt-2 text-sm font-semibold text-white">Learn</p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-slate-900 p-4 text-center">
+              <p class="text-2xl">🧠</p>
+              <p class="mt-2 text-sm font-semibold text-white">Understand</p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-slate-900 p-4 text-center">
+              <p class="text-2xl">💻</p>
+              <p class="mt-2 text-sm font-semibold text-white">Implement</p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-slate-900 p-4 text-center">
+              <p class="text-2xl">🧪</p>
+              <p class="mt-2 text-sm font-semibold text-white">Experiment</p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-slate-900 p-4 text-center">
+              <p class="text-2xl">📝</p>
+              <p class="mt-2 text-sm font-semibold text-white">Document</p>
+            </div>
+
+            <div class="rounded-xl border border-white/10 bg-slate-900 p-4 text-center">
+              <p class="text-2xl">✅</p>
+              <p class="mt-2 text-sm font-semibold text-white">Test</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- Focus Areas -->
+
+      <div class="reveal mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+
+        <!-- My Focus -->
+
+        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40">
+
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-300/10 text-2xl">
+            ⚙️
+          </div>
+
+          <p class="text-sm font-semibold uppercase tracking-wider text-cyan-300">
+            My Focus
+          </p>
+
+          <h3 class="mt-2 text-xl font-bold text-white">
+            Backend Development
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-400">
+            Building application logic, REST APIs, authentication
+            and database-driven systems using Python and Django.
+          </p>
+
+        </div>
+
+
+        <!-- My Approach -->
+
+        <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40">
+
+          <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-300/10 text-2xl">
+            🚀
+          </div>
+
+          <p class="text-sm font-semibold uppercase tracking-wider text-cyan-300">
+            My Approach
+          </p>
+
+          <h3 class="mt-2 text-xl font-bold text-white">
+            Practical Learning
+          </h3>
+
+          <p class="mt-3 text-sm leading-7 text-slate-400">
+            Understanding concepts, implementing real features,
+            testing solutions and continuously improving my code.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- Career Goal -->
+
+      <div class="reveal mx-auto mt-10 max-w-4xl">
+
+        <div class="rounded-2xl border border-cyan-300/20 bg-gradient-to-r from-cyan-300/10 via-blue-500/5 to-transparent p-7 text-center sm:p-9">
+
+          <p class="text-sm font-bold uppercase tracking-[.2em] text-cyan-300">
+            My Career Goal
+          </p>
+
+          <h3 class="mt-3 text-2xl font-bold text-white sm:text-3xl">
+            Growing as a Backend Engineer.
+          </h3>
+
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-8 text-slate-300">
+            My goal is to join a professional development team,
+            contribute to real-world backend projects, learn from
+            experienced engineers and keep growing through meaningful work.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    
+    <!-- ========================================= -->
+    <!-- TECHNICAL SKILLS SECTION -->
+    <!-- ========================================= -->
+
+    <section id="skills" class="relative overflow-hidden border-y border-white/5 bg-slate-900/35">
+
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+
+        <!-- Section Heading -->
+        <div class="reveal mx-auto mb-14 max-w-3xl text-center">
+
+          <p class="mb-4 text-sm font-bold uppercase tracking-[.25em] text-cyan-300">
+            02 / Technical Skills
+          </p>
+
+          <h2 class="text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+            Technologies I use to
+            <span class="gradient-text">build solutions.</span>
+          </h2>
+
+          <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-400">
+            A collection of technologies, frameworks and development tools
+            I use while building backend applications and working on ShopSphere.
+          </p>
+
+        </div>
+
+
+        <!-- Skills Grid -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+
+          <!-- Skill 01: Python & Django -->
+          <article class="reveal group rounded-2xl border border-white/10 bg-[#0b1120] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-xl hover:shadow-cyan-950/20">
+
+            <div class="mb-6 flex items-center justify-between">
+
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-3xl transition duration-300 group-hover:scale-110">
+                🐍
+              </div>
+
+              <span class="text-xs font-semibold tracking-wider text-slate-500">
+                01
+              </span>
+
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              Python & Django
+            </h3>
+
+            <p class="mt-3 min-h-[84px] text-sm leading-7 text-slate-400">
+              Developing backend applications using Python and Django,
+              including models, views, forms, authentication and application structure.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Python</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Django</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Django ORM</span>
+
+            </div>
+
+          </article>
+
+
+          <!-- Skill 02: REST API -->
+          <article class="reveal group rounded-2xl border border-white/10 bg-[#0b1120] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-xl hover:shadow-cyan-950/20">
+
+            <div class="mb-6 flex items-center justify-between">
+
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-3xl transition duration-300 group-hover:scale-110">
+                🔌
+              </div>
+
+              <span class="text-xs font-semibold tracking-wider text-slate-500">
+                02
+              </span>
+
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              REST API Development
+            </h3>
+
+            <p class="mt-3 min-h-[84px] text-sm leading-7 text-slate-400">
+              Building RESTful APIs with serializers, validation,
+              permissions, endpoint design and API documentation.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">DRF</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Serializers</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Swagger</span>
+
+            </div>
+
+          </article>
+
+
+          <!-- Skill 03: Database -->
+          <article class="reveal group rounded-2xl border border-white/10 bg-[#0b1120] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-xl hover:shadow-cyan-950/20">
+
+            <div class="mb-6 flex items-center justify-between">
+
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-3xl transition duration-300 group-hover:scale-110">
+                🐘
+              </div>
+
+              <span class="text-xs font-semibold tracking-wider text-slate-500">
+                03
+              </span>
+
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              Database Management
+            </h3>
+
+            <p class="mt-3 min-h-[84px] text-sm leading-7 text-slate-400">
+              Working with relational databases, data modelling,
+              database relationships and ORM-based queries.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">PostgreSQL</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">SQL</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Database Design</span>
+
+            </div>
+
+          </article>
+
+
+          <!-- Skill 04: Authentication -->
+          <article class="reveal group rounded-2xl border border-white/10 bg-[#0b1120] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-xl hover:shadow-cyan-950/20">
+
+            <div class="mb-6 flex items-center justify-between">
+
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-3xl transition duration-300 group-hover:scale-110">
+                🔐
+              </div>
+
+              <span class="text-xs font-semibold tracking-wider text-slate-500">
+                04
+              </span>
+
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              Authentication & Security
+            </h3>
+
+            <p class="mt-3 min-h-[84px] text-sm leading-7 text-slate-400">
+              Implementing user authentication, custom user models,
+              JWT-based authentication and permission controls.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">JWT</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">SimpleJWT</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Permissions</span>
+
+            </div>
+
+          </article>
+
+
+          <!-- Skill 05: Integrations -->
+          <article class="reveal group rounded-2xl border border-white/10 bg-[#0b1120] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-xl hover:shadow-cyan-950/20">
+
+            <div class="mb-6 flex items-center justify-between">
+
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-3xl transition duration-300 group-hover:scale-110">
+                🔗
+              </div>
+
+              <span class="text-xs font-semibold tracking-wider text-slate-500">
+                05
+              </span>
+
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              Third-party Integrations
+            </h3>
+
+            <p class="mt-3 min-h-[84px] text-sm leading-7 text-slate-400">
+              Integrating external services for payment processing,
+              cloud-based media storage and PDF document generation.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">SSLCommerz</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Cloudinary</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">WeasyPrint</span>
+
+            </div>
+
+          </article>
+
+
+          <!-- Skill 06: Development & Deployment -->
+          <article class="reveal group rounded-2xl border border-white/10 bg-[#0b1120] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-xl hover:shadow-cyan-950/20">
+
+            <div class="mb-6 flex items-center justify-between">
+
+              <div class="flex h-14 w-14 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-3xl transition duration-300 group-hover:scale-110">
+                🚀
+              </div>
+
+              <span class="text-xs font-semibold tracking-wider text-slate-500">
+                06
+              </span>
+
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              Development & Deployment
+            </h3>
+
+            <p class="mt-3 min-h-[84px] text-sm leading-7 text-slate-400">
+              Managing source code, containerizing applications
+              and deploying Django projects to cloud environments.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Git</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">GitHub</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Docker</span>
+
+              <span class="rounded-md border border-cyan-300/15 bg-cyan-300/5 px-3 py-1.5 text-xs font-medium text-cyan-200">Render</span>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+
+        <!-- Additional Tools -->
+        <div class="reveal mt-10 rounded-2xl border border-white/10 bg-[#0b1120]/80 p-6 sm:p-8">
+
+          <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+
+            <div>
+              <p class="text-sm font-bold uppercase tracking-[.2em] text-cyan-300">
+                Development Toolkit
+              </p>
+
+              <h3 class="mt-2 text-xl font-bold text-white">
+                Tools I use in my workflow.
+              </h3>
+
+              <p class="mt-2 text-sm leading-7 text-slate-400">
+                Supporting tools for coding, debugging and project development.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+
+              <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300">VS Code</span>
+
+              <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300">Postman</span>
+
+              <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300">Linux</span>
+
+              <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300">HTML</span>
+
+              <span class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300">CSS</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- FEATURED PROJECT -->
+    <!-- ========================================= -->
+
+    <section id="project" class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+
+      <div class="reveal mb-10">
+
+        <p class="mb-3 text-sm font-bold uppercase tracking-[.25em] text-cyan-300">
+          03 / Featured Project
+        </p>
+
+        <h2 class="text-3xl font-bold text-white sm:text-4xl">
+
+          Building with
+
+          <span class="gradient-text">purpose.</span>
+
+        </h2>
+
+      </div>
+
+
+      <article class="reveal overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60">
+
+        <div class="grid lg:grid-cols-[1.05fr_.95fr]">
+
+
+          <div class="flex min-h-72 flex-col justify-between bg-gradient-to-br from-blue-950 via-slate-900 to-teal-950 p-8 sm:p-10">
+
+            <div class="flex items-center justify-between">
+
+              <span class="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-2 text-sm font-semibold text-cyan-200">
+
+                MAIN PORTFOLIO PROJECT
+
+              </span>
+
+              <span class="text-3xl">🛒</span>
+
+            </div>
+
+
+            <div>
+
+              <p class="font-mono text-sm text-cyan-200">
+                DJANGO · E-COMMERCE · REST API
+              </p>
+
+              <h3 class="mt-3 text-4xl font-bold text-white">
+                ShopSphere
+              </h3>
+
+              <p class="mt-3 max-w-md text-base leading-7 text-slate-300">
+
+                A modular e-commerce application built to handle essential online shopping operations, business logic and API-based workflows.
+
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="p-8 sm:p-10">
+
+            <h4 class="text-xl font-bold text-white">
+              What it includes
+            </h4>
+
+
+            <ul class="mt-5 grid gap-3 text-base leading-6 text-slate-300 sm:grid-cols-2">
+
+              <li>✓ Custom user & RBAC</li>
+              <li>✓ Products & categories</li>
+              <li>✓ Reviews & ratings</li>
+              <li>✓ Inventory management</li>
+              <li>✓ Cart & wishlist</li>
+              <li>✓ Checkout & orders</li>
+              <li>✓ Coupons, tax & shipping</li>
+              <li>✓ SSLCommerz sandbox</li>
+              <li>✓ Payment verification/IPN</li>
+              <li>✓ PDF invoice generation</li>
+
+            </ul>
+
+
+            <div class="mt-7 border-t border-white/10 pt-6">
+
+              <p class="text-sm font-bold uppercase tracking-wider text-slate-500">
+                Technology Stack
+              </p>
+
+              <p class="mt-2 text-base leading-7 text-slate-300">
+
+                Python · Django · DRF · PostgreSQL · JWT · Cloudinary · Swagger · Docker
+
+              </p>
+
+
+              <div class="mt-6 flex flex-wrap gap-3">
+
+                <a
+                  href="https://shopsphere-2nfj.onrender.com/products"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full bg-cyan-300 px-5 py-3 text-base font-bold text-slate-950 hover:bg-cyan-200">
+
+                  Live Application ↗
+
+                </a>
+
+
+                <a
+                  href="https://shopsphere-2nfj.onrender.com/api/docs/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-5 py-3 text-base font-semibold text-white hover:border-cyan-300 hover:text-cyan-300">
+
+                  Swagger API ↗
+
+                </a>
+
+
+                <a
+                  href="https://github.com/mamun-2025/ShopSphere"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-full border border-white/15 px-5 py-3 text-base font-semibold text-white hover:border-cyan-300 hover:text-cyan-300">
+
+                  Source Code ↗
+
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+      <!-- ========================================= -->
+      <!-- SHOPSPHERE SCREENSHOT PREVIEW -->
+      <!-- ========================================= -->
+
+      <div class="reveal mt-10">
+
+        <div class="mb-5">
+
+          <p class="text-sm font-bold uppercase tracking-[.22em] text-cyan-300">
+            Project Preview
+          </p>
+
+          <h3 class="mt-2 text-2xl font-bold text-white">
+            See what I've built.
+          </h3>
+
+          <p class="mt-2 text-sm leading-6 text-slate-400">
+            A quick look at the ShopSphere application.
+          </p>
+
+        </div>
+
+
+        <div class="grid gap-6 md:grid-cols-2">
+
+          <!-- Product Preview -->
+
+          <figure class="overflow-hidden rounded-xl border border-white/10 bg-slate-900/70">
+
+            <div class="project-shot-wrap aspect-[16/10] overflow-hidden bg-slate-950 p-2">
+
+              <img
+                src="assets/images/product_photo.png"
+                alt="ShopSphere product catalogue preview"
+                class="project-shot"
+                loading="lazy">
+
+            </div>
+
+            <figcaption class="p-4">
+
+              <h4 class="font-bold text-white">
+                Product Catalogue
+              </h4>
+
+              <p class="mt-1 text-sm text-slate-400">
+                Products, categories and shopping experience.
+              </p>
+
+            </figcaption>
+
+          </figure>
+
+
+          <!-- Payment Preview -->
+
+          <figure class="overflow-hidden rounded-xl border border-white/10 bg-slate-900/70">
+
+            <div class="project-shot-wrap aspect-[16/10] overflow-hidden bg-slate-950 p-2">
+
+              <img
+                src="assets/images/Payment_photo.png"
+                alt="ShopSphere payment management preview"
+                class="project-shot"
+                loading="lazy">
+
+            </div>
+
+            <figcaption class="p-4">
+
+              <h4 class="font-bold text-white">
+                Payment Management
+              </h4>
+
+              <p class="mt-1 text-sm text-slate-400">
+                Administrative Payment management interface.
+              </p>
+
+            </figcaption>
+
+          </figure>
+
+        </div>
+
+      </div>
+
+      
+      <!-- ========================================= -->
+      <!-- SHOPSPHERE PROJECT GALLERY -->
+      <!-- ========================================= -->
+
+      <div id="shopSphereGallery" class="hidden mt-12">
+
+        <div class="mb-6">
+
+          <p class="text-sm font-bold uppercase tracking-[.22em] text-cyan-300">
+            Project Screenshots
+          </p>
+
+          <h3 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+            ShopSphere in action.
+          </h3>
+
+          <p class="mt-2 text-base leading-7 text-slate-400">
+            Explore the product catalogue, order management and payment administration.
+          </p>
+
+        </div>
+
+
+        <!-- STEP 01: PRODUCT -->
+
+        <figure class="mb-8 overflow-hidden rounded-xl border border-white/10 bg-slate-900/70">
+
+          <div class="project-shot-wrap aspect-[16/10] overflow-hidden bg-slate-950 p-2">
+
+            <img
+              src="assets/images/product_photo.png"
+              alt="ShopSphere product catalogue"
+              class="project-shot"
+              loading="lazy">
+
+          </div>
+
+          <figcaption class="p-5">
+
+            <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">
+              Step 01
+            </p>
+
+            <h4 class="mt-2 text-xl font-bold text-white">
+              Product Catalogue
+            </h4>
+
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+              Product listing, categories, pricing and shopping experience.
+            </p>
+
+          </figcaption>
+
+        </figure>
+
+
+        <!-- STEP 02: ORDER -->
+
+        <figure class="mb-8 overflow-hidden rounded-xl border border-white/10 bg-slate-900/70">
+
+          <div class="project-shot-wrap aspect-[16/10] overflow-hidden bg-slate-950 p-2">
+
+            <img
+              src="assets/images/Order_photo.png"
+              alt="ShopSphere order management dashboard"
+              class="project-shot"
+              loading="lazy">
+
+          </div>
+
+          <figcaption class="p-5">
+
+            <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">
+              Step 02
+            </p>
+
+            <h4 class="mt-2 text-xl font-bold text-white">
+              Order Management
+            </h4>
+
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+              Administrative order records and order management interface.
+            </p>
+
+          </figcaption>
+
+        </figure>
+
+
+        <!-- STEP 03: PAYMENT -->
+
+        <figure class="overflow-hidden rounded-xl border border-white/10 bg-slate-900/70">
+
+          <div class="project-shot-wrap aspect-[16/9] overflow-hidden bg-slate-950 p-2">
+
+            <img
+              src="assets/images/Payment_photo.png"
+              alt="ShopSphere payment management dashboard"
+              class="project-shot"
+              loading="lazy">
+
+          </div>
+
+          <figcaption class="p-5">
+
+            <p class="text-xs font-bold uppercase tracking-widest text-cyan-300">
+              Step 03
+            </p>
+
+            <h4 class="mt-2 text-xl font-bold text-white">
+              Payment Management
+            </h4>
+
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+              Payment transaction records, references and payment status management.
+            </p>
+
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+
+      <!-- Engineering Highlights -->
+
+      <div class="reveal mt-12">
+
+        <p class="mb-5 text-sm font-bold uppercase tracking-[.22em] text-cyan-300">
+          Engineering Highlights
+        </p>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+
+          <div class="rounded-xl border border-white/10 bg-slate-900/50 p-5">
+
+            <div class="mb-3 text-2xl">🗄️</div>
+
+            <h4 class="font-bold text-white">
+              Data Modelling
+            </h4>
+
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+
+              Relational models and database relationships.
+
+            </p>
+
+          </div>
+
+
+          <div class="rounded-xl border border-white/10 bg-slate-900/50 p-5">
+
+            <div class="mb-3 text-2xl">🔐</div>
+
+            <h4 class="font-bold text-white">
+              Secure Access
+            </h4>
+
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+
+              Authentication and permission-based access.
+
+            </p>
+
+          </div>
+
+
+          <div class="rounded-xl border border-white/10 bg-slate-900/50 p-5">
+
+            <div class="mb-3 text-2xl">⚙️</div>
+
+            <h4 class="font-bold text-white">
+              Business Logic
+            </h4>
+
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+
+              Cart, checkout, orders and payment workflows.
+
+            </p>
+
+          </div>
+
+
+          <div class="rounded-xl border border-white/10 bg-slate-900/50 p-5">
+
+            <div class="mb-3 text-2xl">📚</div>
+
+            <h4 class="font-bold text-white">
+              API Documentation
+            </h4>
+
+            <p class="mt-2 text-sm leading-6 text-slate-400">
+
+              API documentation using Swagger and ReDoc.
+
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <p class="mt-6 text-sm leading-6 text-slate-500">
+
+        Note: ShopSphere is under ongoing development. Automated testing and additional backend engineering improvements are planned.
+
+      </p>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- LEARNING ROADMAP -->
+    <!-- ========================================= -->
+
+    <section id="learning" class="border-y border-white/5 bg-slate-900/35">
+
+      <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[.8fr_1.2fr] md:py-24">
+
+
+        <div class="reveal">
+
+          <p class="mb-3 text-sm font-bold uppercase tracking-[.25em] text-cyan-300">
+            04 / Growth
+          </p>
+
+          <h2 class="text-3xl font-bold text-white sm:text-4xl">
+
+            Always learning.<br>
+
+            <span class="gradient-text">
+              Always building.
+            </span>
+
+          </h2>
+
+          <p class="mt-5 text-base leading-7 text-slate-400">
+
+            I am improving my engineering fundamentals alongside the continued development of ShopSphere.
+
+          </p>
+
+        </div>
+
+
+        <div class="reveal grid gap-4 sm:grid-cols-2">
+
+
+          <div class="rounded-xl border border-white/10 bg-[#0b1120] p-5">
+
+            <h3 class="text-lg font-bold text-white">
+              Database Engineering
+            </h3>
+
+            <p class="mt-2 text-base leading-7 text-slate-400">
+
+              SQL, transactions, query optimization and indexing.
+
+            </p>
+
+          </div>
+
+
+          <div class="rounded-xl border border-white/10 bg-[#0b1120] p-5">
+
+            <h3 class="text-lg font-bold text-white">
+              Testing & Quality
+            </h3>
+
+            <p class="mt-2 text-base leading-7 text-slate-400">
+
+              Unit, integration, API and regression testing.
+
+            </p>
+
+          </div>
+
+
+          <div class="rounded-xl border border-white/10 bg-[#0b1120] p-5">
+
+            <h3 class="text-lg font-bold text-white">
+              Backend Architecture
+            </h3>
+
+            <p class="mt-2 text-base leading-7 text-slate-400">
+
+              Service layer, clean code and system design.
+
+            </p>
+
+          </div>
+
+
+          <div class="rounded-xl border border-white/10 bg-[#0b1120] p-5">
+
+            <h3 class="text-lg font-bold text-white">
+              Scalability & Delivery
+            </h3>
+
+            <p class="mt-2 text-base leading-7 text-slate-400">
+
+              Redis, Celery, CI/CD and production monitoring.
+
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    
+    <!-- ========================================= -->
+    <!-- CONTACT SECTION -->
+    <!-- ========================================= -->
+
+    <section id="contact" class="relative overflow-hidden border-t border-white/5">
+
+      <div class="mx-auto max-w-6xl px-5 py-20 md:py-28">
+
+        <!-- Contact Heading -->
+        <div class="reveal mx-auto max-w-3xl text-center">
+
+          <p class="mb-4 text-sm font-bold uppercase tracking-[.25em] text-cyan-300">
+            05 / Get In Touch
+          </p>
+
+          <h2 class="text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+            Let's build something
+            <span class="gradient-text">meaningful.</span>
+          </h2>
+
+          <p class="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-400">
+            I am open to Junior Backend Developer opportunities,
+            professional connections and conversations about Python,
+            Django and backend development.
+          </p>
+
+        </div>
+
+
+        <!-- Main Contact Card -->
+        <div class="reveal mx-auto mt-12 max-w-4xl">
+
+          <div class="relative overflow-hidden rounded-3xl border border-cyan-300/15 bg-gradient-to-br from-cyan-300/10 via-slate-900/80 to-blue-500/10 p-7 shadow-2xl shadow-black/20 sm:p-10">
+
+            <!-- Decorative Background -->
+            <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cyan-300/10 blur-3xl"></div>
+
+            <div class="relative">
+
+              <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-300/10 text-3xl">
+                ✉️
+              </div>
+
+              <h3 class="mt-6 text-center text-2xl font-bold text-white sm:text-3xl">
+                Have an opportunity in mind?
+              </h3>
+
+              <p class="mx-auto mt-4 max-w-xl text-center text-sm leading-7 text-slate-400 sm:text-base">
+                Whether you have a job opportunity, a project discussion
+                or simply want to connect, feel free to reach out.
+              </p>
+
+              <div class="mt-8 flex flex-wrap justify-center gap-4">
+
+                <a
+                  href="mailto:beparimamun708@gmail.com"
+                  class="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-7 py-3.5 text-sm font-bold text-slate-950 transition duration-300 hover:-translate-y-1 hover:bg-cyan-200 hover:shadow-lg hover:shadow-cyan-300/20">
+
+                  <span>✉️</span>
+                  Send Me an Email
+                  <span>↗</span>
+
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/mamun-bepari-8b367a378/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:text-cyan-300">
+
+                  LinkedIn Profile
+                  <span>↗</span>
+
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Contact Information Cards -->
+        <div class="reveal mx-auto mt-7 grid max-w-4xl gap-4 sm:grid-cols-2">
+
+          <!-- Email -->
+          <a
+            href="mailto:beparimamun708@gmail.com"
+            class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40">
+
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-300/10 text-2xl transition group-hover:scale-110">
+              📧
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Email Address
+              </p>
+
+              <p class="mt-1 break-all text-sm font-semibold text-white group-hover:text-cyan-300">
+                beparimamun708@gmail.com
+              </p>
+            </div>
+
+            <span class="ml-auto text-slate-500 transition group-hover:translate-x-1 group-hover:text-cyan-300">
+              ↗
+            </span>
+
+          </a>
+
+
+          <!-- GitHub -->
+          <a
+            href="https://github.com/mamun-2025"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-slate-900/60 p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40">
+
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-300/10 text-2xl transition group-hover:scale-110">
+              💻
+            </div>
+
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                GitHub Profile
+              </p>
+
+              <p class="mt-1 text-sm font-semibold text-white group-hover:text-cyan-300">
+                github.com/mamun-2025
+              </p>
+            </div>
+
+            <span class="ml-auto text-slate-500 transition group-hover:translate-x-1 group-hover:text-cyan-300">
+              ↗
+            </span>
+
+          </a>
+
+        </div>
+
+
+        <!-- Closing Message -->
+        <div class="reveal mt-12 text-center">
+
+          <p class="text-sm text-slate-500">
+            Thanks for taking the time to explore my portfolio.
+          </p>
+
+          <p class="mt-2 text-sm font-medium text-cyan-300">
+            Let's connect and grow together.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <footer class="border-t border-white/5 bg-slate-950/70">
+
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 text-center sm:flex-row sm:text-left">
+
+        <!-- Copyright -->
+        <div>
+
+          <p class="text-sm font-semibold text-white">
+            Mamun Bepari
+          </p>
+
+          <p class="mt-1 text-xs text-slate-500">
+            Junior Backend Developer · Python & Django
+          </p>
+
+        </div>
+
+
+        <!-- Footer Links -->
+        <div class="flex items-center gap-5 text-sm text-slate-400">
+
+          <a
+            href="#home"
+            class="transition hover:text-cyan-300">
+            Back to Top ↑
+          </a>
+
+          <a
+            href="https://github.com/mamun-2025"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition hover:text-cyan-300">
+            GitHub ↗
+          </a>
+
+        </div>
+
+
+        <!-- Copyright Year -->
+        <p class="text-xs text-slate-500">
+          © <span id="year"></span> Mamun Bepari. All rights reserved.
+        </p>
+
+      </div>
+
+    </footer>
+
+
+  <!-- ========================================= -->
+  <!-- JAVASCRIPT -->
+  <!-- ========================================= -->
+
+  <script>
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+
+    // Mobile Navigation
+
+    menuButton.addEventListener("click", () => {
+
+      const isOpen = !navLinks.classList.contains("hidden");
+
+      navLinks.classList.toggle("hidden");
+      navLinks.classList.toggle("flex");
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
+
+    });
+
+
+    // Close menu after clicking a link
+
+    navLinks.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        if (window.innerWidth < 768) {
+
+          navLinks.classList.add("hidden");
+          navLinks.classList.remove("flex");
+
+          menuButton.setAttribute("aria-expanded", "false");
+
+        }
+
+      });
+
+    });
+
+
+    // Dynamic Footer Year
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+
+    // Scroll Reveal Animation
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("visible");
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+
+    document.querySelectorAll(".reveal").forEach(element => {
+
+      observer.observe(element);
+
+    });
+
+    
+    /* =========================================
+      HERO: EXPLORE SHOPSPHERE
+    ========================================= */
+
+    const heroExploreButton = document.getElementById(
+      "heroExploreShopSphere"
+    );
+
+    const shopSphereGallery = document.getElementById(
+      "shopSphereGallery"
+    );
+
+    if (heroExploreButton && shopSphereGallery) {
+
+      heroExploreButton.addEventListener("click", () => {
+
+        shopSphereGallery.classList.remove("hidden");
+
+        shopSphereGallery.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      });
+
+    }
+
+
+    // =========================================
+    // BRAND LOGO - BACK TO HOME
+    // =========================================
+
+    const homeBrandLink = document.getElementById("homeBrandLink");
+
+    if (homeBrandLink) {
+
+      homeBrandLink.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const homeSection = document.getElementById("home");
+
+        if (homeSection) {
+
+          homeSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+
+          // Keep the URL aligned with the Home section
+          history.replaceState(null, "", "#home");
+
+        }
+
+      });
+
+    }
+
+
+
+
+  </script>
+
+</body>
+</html>
